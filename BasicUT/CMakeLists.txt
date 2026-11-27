@@ -11,6 +11,8 @@ set(BasicUT_SRCS
     src/main.cpp
     src/Converter.cpp
     src/Converter.h
+    src/MassConverter.cpp
+    src/MassConverter.h
 )
 
 add_executable(BasicUT
@@ -21,9 +23,12 @@ add_executable(BasicUT
 set(BasicUT_TESTS_SRCS
     tests/testMain.cpp
     src/Converter.cpp
+    src/MassConverter.cpp
 )
 
 
-add_executable(BasicUTRunner 
+add_executable(BasicUTRunner
     ${BasicUT_TESTS_SRCS}
 )
+
+add_test(NAME BasicUTRunner COMMAND BasicUTRunner)
