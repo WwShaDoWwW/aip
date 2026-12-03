@@ -183,3 +183,9 @@ Platform: 64 bit
 ```
 
 Отличается только Build, потому что в Release определяется NDEBUG.
+
+## Скриншоты вывода
+
+Debug и Release:
+
+![Вывод EnvironmentTest](./images/run.png "EnvironmentTest")

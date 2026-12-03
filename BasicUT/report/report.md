@@ -406,6 +406,16 @@ Errors while running CTest
 
 Вернул 0.45359237, все 15 тестов снова проходят.
 
+## Скриншоты вывода
+
+Приложение:
+
+![Вывод BasicUT](./images/app.png "BasicUT")
+
+Тесты и ctest:
+
+![Вывод BasicUTRunner и ctest](./images/tests.png "Тесты")
+
 ## Контрольные вопросы
 
 **1. Почему логика вынесена в Converter.cpp, а не в main.cpp?**
