@@ -149,11 +149,13 @@ Total Test time (real) =   0.06 sec
 ### MassConverter.h / MassConverter.cpp
 
 ```cpp
+// модуль варианта 1 - конвертер массы (объявления)
 #pragma once
 
 namespace NMassConverter
 {
 
+// 5 типов перевода массы из задания
 enum class EMassConversionType
 {
     MilligramToGram,
@@ -164,6 +166,7 @@ enum class EMassConversionType
     UnsupportedConversion = 999
 };
 
+// сама функция написана в MassConverter.cpp
 double Convert(double in, EMassConversionType ct);
 
 }
@@ -177,11 +180,14 @@ double Convert(double in, EMassConversionType ct);
 namespace NMassConverter
 {
 
+// перевод единиц массы
 double Convert(double in, EMassConversionType ct)
 {
+    // отрицательная масса - ошибка std::invalid_argument
     if (in < 0)
         throw std::invalid_argument("Input value must not be negative");
 
+    // для каждого типа своя формула
     switch (ct)
     {
         case EMassConversionType::MilligramToGram:
@@ -192,8 +198,10 @@ double Convert(double in, EMassConversionType ct)
             return in / 1000;
         case EMassConversionType::TonToKilogram:
             return in * 1000;
+        // 1 фунт = 0.45359237 кг
         case EMassConversionType::PoundToKilogram:
             return in * 0.45359237;
+        // неподдерживаемый тип - ошибка
         default:
             throw std::invalid_argument("Invalid conversion type");
     }

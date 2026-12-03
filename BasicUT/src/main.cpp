@@ -4,6 +4,7 @@
 #include "Converter.h"
 #include "MassConverter.h"
 
+// учим std::cout печатать название типа длины, а не число
 std::ostream& operator<<(std::ostream& os, NConverter::EConversionType ct)
 {
     switch (ct)
@@ -22,6 +23,7 @@ std::ostream& operator<<(std::ostream& os, NConverter::EConversionType ct)
 
 }
 
+// то же самое для типов массы
 std::ostream& operator<<(std::ostream& os, NMassConverter::EMassConversionType ct)
 {
     switch (ct)
@@ -41,6 +43,7 @@ std::ostream& operator<<(std::ostream& os, NMassConverter::EMassConversionType c
     }
 }
 
+// подсказка, как запускать программу (std::cerr - вывод ошибок)
 void PrintUsage()
 {
     std::cerr << "Usage: [--mode length|mass] --in <input> --ct <conversion_type>" << std::endl;
@@ -48,14 +51,18 @@ void PrintUsage()
     std::cerr << "mass: 0=MilligramToGram, 1=GramToKilogram, 2=KilogramToTon, 3=TonToKilogram, 4=PoundToKilogram" << std::endl;
 }
 
+// argc - количество аргументов, argv - сами аргументы из командной строки
 int main(int argc, char* argv[])
 {
+    // argv[0] это имя программы, дальше пары "ключ значение":
+    // 2 пары = 5 аргументов, 3 пары (с --mode) = 7
     if (argc != 5 && argc != 7)
     {
         PrintUsage();
         return 1;
     }
 
+    // переменные, куда сложим то, что ввел пользователь
     double input_value = 0.0;
     int conversion_type = -1;
     std::string mode = "length";
@@ -63,6 +70,7 @@ int main(int argc, char* argv[])
     bool has_ct = false;
 
     // Parse command line arguments
+    // идем по аргументам парами: ключ argv[i], значение argv[i + 1]
     for (int i = 1; i < argc; i += 2)
     {
         std::string arg = argv[i];
@@ -72,6 +80,7 @@ int main(int argc, char* argv[])
         {
             try
             {
+                // stod - строка в дробное число, если там не число - будет исключение
                 input_value = std::stod(value);
                 has_in = true;
             }
@@ -85,6 +94,7 @@ int main(int argc, char* argv[])
         {
             try
             {
+                // stoi - строка в целое число
                 conversion_type = std::stoi(value);
                 has_ct = true;
             }
@@ -110,12 +120,14 @@ int main(int argc, char* argv[])
         }
     }
 
+    // проверяем, что оба обязательных аргумента переданы
     if (!has_in || !has_ct)
     {
         PrintUsage();
         return 1;
     }
 
+    // у массы типы 0..4, у длины 0..3
     int max_ct = (mode == "mass") ? 4 : 3;
     if (conversion_type < 0 || conversion_type > max_ct)
     {
@@ -123,10 +135,12 @@ int main(int argc, char* argv[])
         return 1;
     }
 
+    // вызываем конвертер, ошибку от него ловим в catch
     try
     {
         if (mode == "mass")
         {
+            // static_cast превращает число в тип из enum
             auto ct = static_cast<NMassConverter::EMassConversionType>(conversion_type);
             double result = NMassConverter::Convert(input_value, ct);
             std::cout << input_value << " " << ct << " equals " << result << std::endl;

@@ -7,6 +7,7 @@
 #include "../src/Converter.h"
 #include "../src/MassConverter.h"
 
+// этот интерфейс и класс ниже были в исходном шаблоне, на тесты не влияют
 class ISomeInterface
 {
     public:
@@ -25,15 +26,18 @@ class CInterface : public ISomeInterface
         };
 };
 
+// CFixture - наш маленький фреймворк: хранит тесты, запускает и считает результат
 class CFixture
 {
 public:
+    // добавить тест: имя и функция
     void AddTest(const std::string& name, std::function<int()> test)
     {
         m_names.push_back(name);
         m_tests.emplace_back(std::move(test));
     }
 
+    // запуск всех тестов по очереди
     void Run()
     {
         std::cout << "Running " << m_tests.size() << " tests..." << std::endl;
@@ -42,6 +46,7 @@ public:
         {
             try
             {
+                // тест вернул 0 - прошел, не 0 - провален
                 const auto result = m_tests[i]();
                 if (result == 0)
                 {
@@ -54,6 +59,7 @@ public:
                     std::cout << "[FAIL] " << m_names[i] << ": " << result << std::endl;
                 }
             }
+            // если из теста вылетело исключение - это тоже провал
             catch (const std::exception& e)
             {
                 m_failed++;
@@ -64,6 +70,7 @@ public:
         std::cout << "Results: " << m_passed << " passed, " << m_failed << " failed\n";
     }
 
+    // сколько тестов упало
     int Failed() const
     {
         return m_failed;
@@ -76,6 +83,7 @@ private:
     int m_failed = 0;
 };
 
+// double нельзя сравнивать через ==, поэтому проверяем разницу с допуском eps
 bool IsEqual(double a, double b, double eps = 1e-9)
 {
     return std::fabs(a - b) < eps;
@@ -83,6 +91,7 @@ bool IsEqual(double a, double b, double eps = 1e-9)
 
 // ---- Converter ----
 
+// тест: на отрицательное число должно быть исключение
 int TestNegativeInput()
 {
     try
@@ -97,6 +106,7 @@ int TestNegativeInput()
     return 1;
 }
 
+// тест: на неизвестный тип должно быть исключение
 int TestUnsupportedConversionType()
 {
     try
@@ -111,6 +121,7 @@ int TestUnsupportedConversionType()
     return 1;
 }
 
+// тесты перевода: вызвали функцию и сравнили с правильным ответом
 int TestMillimeterToMeter()
 {
     double result = NConverter::Convert(1500., NConverter::EConversionType::MillimeterToMeter);
@@ -135,6 +146,7 @@ int TestMeterToKilometer()
     return IsEqual(result, 4.2) ? 0 : 1;
 }
 
+// тест на 0, разные коды 1..4 показывают, на каком типе ошибка
 int TestZeroInput()
 {
     if (!IsEqual(NConverter::Convert(0., NConverter::EConversionType::MillimeterToMeter), 0.))
@@ -150,6 +162,7 @@ int TestZeroInput()
 
 // ---- MassConverter ----
 
+// тесты для массы (вариант 1) устроены так же
 int TestMilligramToGram()
 {
     double result = NMassConverter::Convert(2500., NMassConverter::EMassConversionType::MilligramToGram);
@@ -223,6 +236,7 @@ int TestMassZeroInput()
     return 0;
 }
 
+// регистрируем все тесты и запускаем
 int main()
 {
     CInterface i;
@@ -247,5 +261,6 @@ int main()
 
     f.Run();
 
+    // код 1 если что-то упало - по нему ctest понимает результат
     return f.Failed() > 0 ? 1 : 0;
 }
