@@ -1,9 +1,15 @@
 cmake_minimum_required(VERSION 3.10)
 
-project(Benchmark)
+# проект только на C++
+project(Benchmark LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# исходники в UTF-8 (комментарии на русском)
+if(MSVC)
+    add_compile_options(/utf-8)
+endif()
 
 include(CTest)
 
@@ -28,3 +34,6 @@ set(BenchmarkUT_SRCS
 add_executable(BenchmarkUTRunner
     ${BenchmarkUT_SRCS}
 )
+
+# запуск тестов через ctest
+add_test(NAME BenchmarkUTRunner COMMAND BenchmarkUTRunner)
