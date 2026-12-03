@@ -6,6 +6,8 @@
 
 Репозиторий: https://github.com/WwShaDoWwW/aip
 
+Коммит с кодом: https://github.com/WwShaDoWwW/aip/commit/4a0f0cf
+
 ## Компьютер
 
 |Что|Значение|
